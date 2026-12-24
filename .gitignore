@@ -1,0 +1,25 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables & local secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Runtime audit logs (may contain test PII or injected prompts)
+security_audit.jsonl
+*.log
+
+# Streamlit & IDE local settings
+.streamlit/secrets.toml
+.vscode/
+.idea/
+.DS_Store
