@@ -137,11 +137,11 @@ Use the sidebar toggle (**Enforce System Prompt Hardening**) and chat input to r
 
 ## 🔮 Future Production Enhancements
 
-1. **Identity & Delegated Authorization (OAuth2 / OIDC):** Replace simulated customer lookups with user-scoped OAuth2 tokens (On-Behalf-Of flow) so tools inherit the exact permissions of the authenticated user rather than a shared service principal.
-2. **Advanced NLP-Based DLP (Microsoft Presidio):** Upgrade deterministic regex rules with context-aware entity recognition (e.g., Microsoft Presidio) to detect and redact unstructured PII such as customer names, home addresses, and medical/disability allowance details.
-3. **Centralized SIEM Integration & Alerting:** Stream `security_audit.jsonl` events directly into a centralized SIEM (e.g., Microsoft Sentinel or Splunk) with automated correlation rules to alert SecOps on repeated `HIGH` severity injection or DLP blocks within a single session.
-4. **Enterprise Secrets Management:** Retrieve API credentials dynamically at runtime from a cloud secrets vault (e.g., Azure Key Vault or AWS Secrets Manager) using Managed Identities rather than local environment variables.
-5. **Automated Red-Teaming & Regression Testing:** Integrate automated prompt injection and guardrail evaluation suites (e.g., Garak or Promptfoo) into the CI/CD pipeline to catch guardrail regressions whenever prompts or underlying models are updated.
+1. **Delegated Auth (Keycloak / Auth0 Free Tier):** Swap out the hardcoded customer lookups for real OAuth2/OIDC tokens. Using a local **Keycloak** container or **Auth0's** free tier, the tools will check actual JWT scopes (`lease:read`, `bank:write`) so the agent only ever runs with the logged-in user's permissions.
+2. **Context-Aware PII Redaction (Microsoft Presidio):** Replace the basic regex filters with **Microsoft Presidio** and **spaCy**. Running Presidio locally lets the DLP layer catch unstructured UK PII—like names, home addresses, and medical notes—without sending data to a third-party API.
+3. **Centralised SIEM & Alerting (Grafana Loki / Wazuh):** Ship `security_audit.jsonl` logs into a local **Grafana Loki** stack or **Wazuh** container instead of leaving them in a flat local file, then set up webhook alerts when a single session triggers repeated `HIGH` severity blocks.
+4. **Dynamic Secrets (HashiCorp Vault / Infisical):** Pull the OpenAI API key dynamically at runtime from a local **HashiCorp Vault** instance or **Infisical's** free tier rather than relying on local environment variables.
+5. **Automated Red-Teaming in CI (Promptfoo + GitHub Actions):** Add **Promptfoo** or **NVIDIA Garak** to a **GitHub Actions** workflow so prompt injection and DLP regression tests run automatically on every push.
 
 ---
 
