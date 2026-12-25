@@ -137,8 +137,6 @@ Use the sidebar toggle (**Enforce System Prompt Hardening**) and chat input to r
 
 ## 🔮 Future Production Enhancements
 
-To evolve this PoC into an enterprise-grade reference pattern for production workloads, the following upgrades are recommended:
-
 1. **Identity & Delegated Authorization (OAuth2 / OIDC):** Replace simulated customer lookups with user-scoped OAuth2 tokens (On-Behalf-Of flow) so tools inherit the exact permissions of the authenticated user rather than a shared service principal.
 2. **Advanced NLP-Based DLP (Microsoft Presidio):** Upgrade deterministic regex rules with context-aware entity recognition (e.g., Microsoft Presidio) to detect and redact unstructured PII such as customer names, home addresses, and medical/disability allowance details.
 3. **Centralized SIEM Integration & Alerting:** Stream `security_audit.jsonl` events directly into a centralized SIEM (e.g., Microsoft Sentinel or Splunk) with automated correlation rules to alert SecOps on repeated `HIGH` severity injection or DLP blocks within a single session.
